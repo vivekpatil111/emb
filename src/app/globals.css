@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #17151f;
+  --color-paper: #f7f4ee;
+  --color-coral: #ff5a36;
+  --color-teal: #0f9b8e;
+  --color-sun: #ffb000;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Woven-fabric backdrop for the stitch preview. */
+.fabric {
+  background-color: #efebe3;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(23, 21, 31, 0.035) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(23, 21, 31, 0.035) 0 1px, transparent 1px 4px);
+}
+
+/* Dashed "stitch" border used across the landing page. */
+.stitch-border {
+  background-image:
+    linear-gradient(90deg, currentColor 50%, transparent 50%),
+    linear-gradient(90deg, currentColor 50%, transparent 50%),
+    linear-gradient(0deg, currentColor 50%, transparent 50%),
+    linear-gradient(0deg, currentColor 50%, transparent 50%);
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-size: 12px 2px, 12px 2px, 2px 12px, 2px 12px;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+}
+
+@keyframes sew {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.sew-path {
+  animation: sew 3.2s ease-out forwards;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sew-path,
+  .marquee {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }
